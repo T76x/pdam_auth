@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifikasi Google — PDAM Bantul</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(145deg, #1565C0 0%, #0D47A1 60%, #0A3880 100%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: white; border-radius: 20px;
+    padding: 40px 36px; width: 100%; max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn { from { transform:scale(.85); opacity:0 } to { transform:scale(1); opacity:1 } }
+  .logo {
+    width: 64px; height: 64px; background: #1565C0;
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 24px rgba(21,101,192,.3);
+  }
+  .logo svg { width: 32px; height: 32px; }
+  h1 { font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 8px; }
+  p { font-size: 14px; color: #64748B; margin-bottom: 28px; line-height: 1.5; }
+  .btn-google {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid #E2E8F0; border-radius: 10px;
+    background: white; font-family: inherit; font-size: 14px; font-weight: 600;
+    color: #374151; cursor: pointer; transition: all .2s;
+    margin-bottom: 16px;
+  }
+  .btn-google:hover { border-color: #CBD5E1; background: #F8FAFC; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; color: #94A3B8; font-weight: 600; margin-bottom: 16px;
+  }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:#E2E8F0; }
+  input[type=email] {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid #E2E8F0; border-radius: 10px;
+    font-family: inherit; font-size: 14px; color: #0F172A;
+    background: #F8FAFC; outline: none; margin-bottom: 10px;
+    transition: border .2s;
+  }
+  input[type=email]:focus { border-color: #1565C0; background: white; box-shadow: 0 0 0 3px rgba(21,101,192,.1); }
+  .btn-email {
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
+    background: #0F172A; color: white; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-email:hover { background: #1e293b; }
+  .btn-email:disabled { opacity: .6; cursor: not-allowed; }
+  .status {
+    margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; display: none;
+  }
+  .status.success { background: #DCFCE7; color: #16A34A; display: block; }
+  .status.error   { background: #FEF2F2; color: #DC2626; display: block; }
+  .status.loading { background: #EFF6FF; color: #1565C0; display: block; }
+  .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid rgba(21,101,192,.2); border-top-color: #1565C0;
+    animation: spin .7s linear infinite; display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .close-hint { font-size: 12px; color: #94A3B8; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+  </div>
+  <h1>Verifikasi Akun Google</h1>
+  <p>Masuk dengan akun Google Anda untuk melanjutkan <strong style="color:#1565C0">Kunjungan Pertama</strong> PDAM Bantul.</p>
+
+  <button class="btn-google" id="btnGoogle" onclick="doGoogleLogin()">
+    <svg width="18" height="18" viewBox="0 0 24 24">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+    </svg>
+    Continue with Google
+  </button>
+
+  <div class="divider">ATAU</div>
+
+  <input type="email" id="emailInput" placeholder="Masukkan email Anda" onkeydown="if(event.key==='Enter')doEmailLogin()">
+  <button class="btn-email" id="btnEmail" onclick="doEmailLogin()">Lanjut dengan Email</button>
+
+  <div class="status" id="status"></div>
+  <div class="close-hint" id="closeHint" style="display:none">Tab ini akan tertutup otomatis...</div>
+</div>
+
+<script>
+const GOOGLE_CLIENT_ID = '299105126006-3g1nvi56u6a02jrgh0ke3sqc2o0e997d.apps.googleusercontent.com';
+const REDIRECT_URI     = 'https://t76x.github.io/pdam_auth/auth.html';
+const STORAGE_KEY      = 'pdam_google_auth_email';
+
+// ── Cek apakah halaman ini dibuka sebagai callback (ada #access_token di URL) ──
+(function checkCallback() {
+  const hash = window.location.hash;
+  if (!hash) return;
+
+  const params = new URLSearchParams(hash.replace('#', ''));
+  const accessToken = params.get('access_token');
+  const error = params.get('error');
+
+  if (error) {
+    showStatus('Login dibatalkan atau gagal: ' + error, 'error');
+    return;
+  }
+
+  if (accessToken) {
+    showStatus('<span class="spinner"></span> Mengambil info akun...', 'loading');
+    fetchUserInfo(accessToken);
+    return;
+  }
+})();
+
+function doGoogleLogin() {
+  const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth' +
+    '?client_id=' + encodeURIComponent(GOOGLE_CLIENT_ID) +
+    '&redirect_uri=' + encodeURIComponent(REDIRECT_URI) +
+    '&response_type=token' +
+    '&scope=' + encodeURIComponent('email profile') +
+    '&prompt=select_account';
+  window.location.href = authUrl;
+}
+
+async function fetchUserInfo(accessToken) {
+  try {
+    const res  = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + accessToken }
+    });
+    const data = await res.json();
+    if (data.email) {
+      finishAuth(data.email);
+    } else {
+      showStatus('Gagal membaca email dari akun Google.', 'error');
+    }
+  } catch(e) {
+    showStatus('Error: ' + e.message, 'error');
+  }
+}
+
+function doEmailLogin() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    showStatus('Masukkan alamat email yang valid.', 'error');
+    return;
+  }
+  finishAuth(email);
+}
+
+function finishAuth(email) {
+  // Tulis email ke localStorage — tab utama polling ini
+  localStorage.setItem(STORAGE_KEY, email);
+  localStorage.setItem(STORAGE_KEY + '_ts', Date.now().toString());
+
+  showStatus('✓ Berhasil! Email terverifikasi: <strong>' + email + '</strong>', 'success');
+  document.getElementById('closeHint').style.display = 'block';
+  document.getElementById('btnGoogle').disabled = true;
+  document.getElementById('btnEmail').disabled  = true;
+
+  // Tutup tab otomatis setelah 2 detik
+  setTimeout(() => {
+    window.close();
+    // Fallback jika window.close() diblokir browser
+    document.body.innerHTML = '<div style="font-family:sans-serif;text-align:center;padding:60px;color:#16A34A;font-size:16px;font-weight:600;">✓ Verifikasi berhasil! Silakan kembali ke tab PDAM.</div>';
+  }, 2000);
+}
+
+function showStatus(msg, type) {
+  const el = document.getElementById('status');
+  el.innerHTML = msg;
+  el.className = 'status ' + type;
+}
+</script>
+</body>
+</html>
